@@ -14,20 +14,17 @@ import {
 
 const contactDetails = [
   {
-    icon: <BsEnvelopeFill className="text-primary text-lg" />,
-    label: "Email",
+    icon: <BsEnvelopeFill className="text-primary text-lg" />,    
     value: "smith.ranjan07@gmail.com",
     href: "mailto:smith.ranjan07@gmail.com",
   },
   {
-    icon: <BsTelephoneFill className="text-cyanAccent text-lg" />,
-    label: "Phone",
+    icon: <BsTelephoneFill className="text-cyanAccent text-lg" />,    
     value: "+91 9709599398",
     href: "tel:+919709599398",
   },
   {
-    icon: <BsGeoAltFill className="text-emerald-400 text-lg" />,
-    label: "Location",
+    icon: <BsGeoAltFill className="text-emerald-400 text-lg" />,    
     value: "Jagat Apartment, Near Patna Zoo, Bihar, India",
     href: null,
   },
