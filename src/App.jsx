@@ -7,10 +7,12 @@ import Portfolio from './components/Portfolio';
 import TestimonialCard from './components/Testimonials.jsx';
 import Contact from './components/Contact';
 import Footer from './components/Footer.jsx';
+import BubbleBackground from './components/BubbleBackground';
 
 function App() {
   return (
     <div className="font-sans">
+      <BubbleBackground />
       <Navbar />
       <Hero />
       <About />

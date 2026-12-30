@@ -10,5 +10,127 @@ body {
   overflow-x: hidden;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px; /* Navbar height h-20 = 80px */
+}
+
 /* Custom Swiper Styles for the purple dots */
 .swiper-pagination-bullet { background: #8b5cf6 !important; }
+
+/* ===== Light Mode Overrides ===== */
+html.light,
+html.light body,
+html.light #root {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Backgrounds */
+html.light .bg-darkBg {
+  background-color: #f8fafc !important;
+}
+
+html.light .bg-darkBg\/80 {
+  background-color: rgba(248, 250, 252, 0.9) !important;
+}
+
+html.light .bg-cardBg {
+  background-color: #ffffff !important;
+}
+
+/* Text Colors */
+html.light .text-white {
+  color: #0f172a !important;
+}
+
+html.light .text-gray-200,
+html.light .text-gray-300 {
+  color: #334155 !important;
+}
+
+html.light .text-gray-400,
+html.light .text-gray-500 {
+  color: #475569 !important;
+}
+
+/* Borders */
+html.light .border-white\/10,
+html.light .border-white\/5,
+html.light .border-gray-800,
+html.light .border-gray-800\/80,
+html.light .border-gray-700,
+html.light .border-gray-700\/60,
+html.light .border-gray-700\/70 {
+  border-color: #e2e8f0 !important;
+}
+
+/* Cards subtle shadow in light mode */
+html.light .shadow-lg,
+html.light .shadow-2xl {
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08) !important;
+}
+
+/* Hero text readable rakhne ke liye (background photo pe white hi rahe) */
+html.light #home .text-white {
+  color: #ffffff !important;
+}
+html.light #home .text-gray-300 {
+  color: #e2e8f0 !important;
+}
+
+/* Primary purple buttons par text white hi rahe */
+html.light .bg-primary,
+html.light .bg-primary * {
+  color: #ffffff !important;
+}
+
+/* ===== Realistic Bouncing Ball Effect (Decaying Bounce) ===== */
+@keyframes realBallBounce {
+  0% {
+    transform: translateY(-220px) scale(0.85, 1.15);
+    opacity: 0.7;
+    animation-timing-function: cubic-bezier(0.55, 0.055, 0.675, 0.19); /* gravity fall */
+  }
+  20% {
+    transform: translateY(0px) scale(1.22, 0.78); /* hit ground + squash */
+    animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1); /* bounce up */
+  }
+  38% {
+    transform: translateY(-130px) scale(0.92, 1.08); /* 1st bounce (medium) */
+    animation-timing-function: cubic-bezier(0.55, 0.055, 0.675, 0.19);
+  }
+  52% {
+    transform: translateY(0px) scale(1.14, 0.86); /* hit ground + lighter squash */
+    animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+  }
+  65% {
+    transform: translateY(-65px) scale(0.96, 1.04); /* 2nd bounce (small) */
+    animation-timing-function: cubic-bezier(0.55, 0.055, 0.675, 0.19);
+  }
+  75% {
+    transform: translateY(0px) scale(1.07, 0.93); /* hit ground */
+    animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+  }
+  84% {
+    transform: translateY(-24px) scale(0.98, 1.02); /* 3rd bounce (tiny) */
+    animation-timing-function: cubic-bezier(0.55, 0.055, 0.675, 0.19);
+  }
+  92%, 100% {
+    transform: translateY(0px) scale(1, 1); /* settle */
+    opacity: 0.45;
+  }
+}
+
+.bubble-float {
+  animation-name: realBallBounce;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+  transform-origin: center bottom;
+}
+
+/* Light mode mein bubbles slightly subtle rahein */
+html.light .bubble-float {
+  opacity: 0.35;
+}

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Quote, ChevronLeft, ChevronRight, Star } from 'lucide-react';
 
 const testimonials = [
@@ -62,6 +62,7 @@ const testimonials = [
 
 const Testimonials = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
 
   const nextSlide = () => {
     setCurrentIndex((prev) => (prev === testimonials.length - 1 ? 0 : prev + 1));
@@ -71,61 +72,98 @@ const Testimonials = () => {
     setCurrentIndex((prev) => (prev === 0 ? testimonials.length - 1 : prev - 1));
   };
 
+  // Autoplay every 5 seconds, pauses on hover
+  useEffect(() => {
+    if (isPaused) return;
+    const timer = setInterval(nextSlide, 5000);
+    return () => clearInterval(timer);
+  }, [isPaused]);
+
+  const current = testimonials[currentIndex];
+
   return (
-    <section id="testimonials" className="py-20">
-      <div className="container mx-auto px-6">
+    <section id="testimonials" className="py-16 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto">
+        {/* Section Title with Side Gradient Lines */}
         <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-white mb-2">Testimonials</h2>
+          <div className="flex items-center justify-center gap-4 mb-2">
+            <span className="h-[2px] w-10 sm:w-16 bg-gradient-to-r from-transparent to-primary rounded-full"></span>
+            <h2 className="text-3xl md:text-4xl font-bold text-white">Testimonials</h2>
+            <span className="h-[2px] w-10 sm:w-16 bg-gradient-to-l from-transparent to-primary rounded-full"></span>
+          </div>
           <p className="text-gray-400">What My Clients Say</p>
         </div>
 
-        <div className="relative max-w-4xl mx-auto">
-          {/* Quote Icon Background */}
-          <div className="absolute -top-10 -left-10 text-white/5">
-            <Quote size={120} />
-          </div>
-
+        <div
+          className="relative max-w-4xl mx-auto"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+        >
           {/* Testimonial Card */}
-          <div className="bg-cardBg border border-white/10 p-8 md:p-12 rounded-3xl relative z-10 shadow-2xl">
-            <div className="flex flex-col items-center text-center">
+          <div className="bg-cardBg border border-gray-800/80 hover:border-primary/50 transition-colors duration-300 p-8 md:p-12 rounded-3xl relative overflow-hidden shadow-2xl min-h-[280px] flex flex-col justify-center">
+            {/* Subtle Quote Icon Inside Card */}
+            <Quote
+              size={110}
+              className="absolute top-6 left-6 text-white/[0.03] pointer-events-none"
+            />
+
+            <div className="relative z-10 flex flex-col items-center text-center">
               {/* Stars */}
-              <div className="flex gap-1 mb-6 text-yellow-500">
-                {[...Array(testimonials[currentIndex].rating)].map((_, i) => (
+              <div className="flex gap-1 mb-6 text-yellow-400">
+                {[...Array(current.rating)].map((_, i) => (
                   <Star key={i} size={18} fill="currentColor" />
                 ))}
               </div>
 
-              <p className="text-lg md:text-xl text-gray-300 italic mb-8">
-                "{testimonials[currentIndex].content}"
+              <p className="text-lg md:text-xl text-gray-200 italic leading-relaxed mb-8 max-w-2xl">
+                "{current.content}"
               </p>
 
               <div className="flex items-center gap-4">
-                <img 
-                  src={testimonials[currentIndex].avatar} 
-                  alt={testimonials[currentIndex].name} 
-                  className="w-14 h-14 rounded-full border-2 border-purple-500"
+                <img
+                  src={current.avatar}
+                  alt={current.name}
+                  className="w-14 h-14 rounded-full object-cover border-2 border-primary"
                 />
                 <div className="text-left">
-                  <h4 className="text-white font-bold">{testimonials[currentIndex].name}</h4>
-                  <p className="text-purple-400 text-sm">{testimonials[currentIndex].role}</p>
+                  <h4 className="text-white font-bold">{current.name}</h4>
+                  <p className="text-purple-400 text-sm">{current.role}</p>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Navigation Buttons */}
-          <div className="flex justify-center gap-4 mt-8">
-            <button 
+          {/* Navigation Controls: Prev | Pill Dots | Next */}
+          <div className="flex items-center justify-center gap-6 mt-8">
+            <button
               onClick={prevSlide}
-              className="p-3 rounded-full bg-[#1a1a3a] border border-white/10 text-white hover:bg-purple-600 transition-colors"
+              aria-label="Previous testimonial"
+              className="p-2.5 rounded-full bg-cardBg border border-gray-700 text-gray-300 hover:text-white hover:border-primary transition"
             >
-              <ChevronLeft size={24} />
+              <ChevronLeft size={20} />
             </button>
-            <button 
+
+            <div className="flex items-center gap-2">
+              {testimonials.map((_, index) => (
+                <button
+                  key={index}
+                  onClick={() => setCurrentIndex(index)}
+                  aria-label={`Go to testimonial ${index + 1}`}
+                  className={`h-2 rounded-full transition-all duration-300 ${
+                    index === currentIndex
+                      ? 'w-6 bg-primary'
+                      : 'w-2 bg-gray-600 hover:bg-gray-400'
+                  }`}
+                />
+              ))}
+            </div>
+
+            <button
               onClick={nextSlide}
-              className="p-3 rounded-full bg-[#1a1a3a] border border-white/10 text-white hover:bg-purple-600 transition-colors"
+              aria-label="Next testimonial"
+              className="p-2.5 rounded-full bg-cardBg border border-gray-700 text-gray-300 hover:text-white hover:border-primary transition"
             >
-              <ChevronRight size={24} />
+              <ChevronRight size={20} />
             </button>
           </div>
         </div>
