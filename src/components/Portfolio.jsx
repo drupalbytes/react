@@ -8,6 +8,13 @@ import 'swiper/css/navigation';
 
 const projects = [
   {
+    title: 'Mount Valley Prep. School',
+    category: 'Education / Residential School & Entrance Exam Prep',
+    img: '/mountvalley.png',
+    link: 'https://mountvalleyprepschool.com/',
+    tech: ['React', 'Tailwind', 'Sanity'],
+  },
+  {
     title: 'Pathshala Preparatory Public School',
     category: 'Education / Preparatory Public School & Coaching',
     img: '/pathshala.png',
