@@ -8,6 +8,13 @@ import 'swiper/css/navigation';
 
 const projects = [
   {
+    title: 'Pathshala Fee Management Portal',
+    category: 'Education / School Fee Collection & Admin Dashboard',
+    img: '/fee-pathshala.jpg',
+    link: 'https://fee.pathshalacoaching.org/',
+    tech: ['React', 'Tailwind', 'Supabase', 'SheetJS'],
+  },
+  {
     title: 'Mount Valley Prep. School',
     category: 'Education / Residential School & Entrance Exam Prep',
     img: '/mountvalley.png',
@@ -121,12 +128,12 @@ const Portfolio = () => {
               className="group flex flex-col w-full h-full"
             >
               <div className="bg-cardBg rounded-xl overflow-hidden shadow-lg border border-gray-800/80 hover:border-primary/60 text-left flex flex-col h-full hover:-translate-y-1.5 transition-all duration-300">
-                {/* Responsive image container - no black bars, no cropping */}
-                <div className="relative w-full shrink-0 overflow-hidden">
+                {/* Uniform fixed height image container for all cards */}
+                <div className="relative w-full h-56 shrink-0 overflow-hidden bg-slate-900">
                   <img
                     src={project.img}
                     alt={project.title}
-                    className="w-full h-auto block group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover object-top block group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-darkBg/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                     <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary text-white text-sm font-medium shadow-lg">
